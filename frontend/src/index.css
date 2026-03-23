@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* ── Global Mobile Resets ── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Make tables scroll horizontally on mobile instead of breaking layout */
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent long words from breaking layout */
+  td, th {
+    word-break: break-word;
+    min-width: 80px;
+  }
+
+  /* Slightly reduce font sizes on mobile */
+  h1 { font-size: 18px !important; }
+  h2 { font-size: 15px !important; }
+
+  /* Make buttons full width on very small screens if needed */
+  .mobile-full { width: 100% !important; }
+}
+
+/* Smooth sidebar transition */
+@media (max-width: 1024px) {
+  .sidebar-transition {
+    transition: transform 0.25s ease;
+  }
+}
+
+/* Hide scrollbar on sidebar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 99px;
+}
