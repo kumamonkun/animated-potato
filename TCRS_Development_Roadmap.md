@@ -1,7 +1,7 @@
 # TCRS — Triumphant College Reporting System
 # DEVELOPMENT ROADMAP & EXPANSION GUIDE
 # Version 1.2 | Updated: 2026
-# Sprint 1 COMPLETE — Starting Sprint 2
+# Sprint 1 COMPLETE — Starting Sprint   2
 # ============================================================
 
 ---

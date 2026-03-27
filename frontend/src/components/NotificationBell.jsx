@@ -73,9 +73,9 @@ export default function NotificationBell() {
 
       {open && (
         <div style={{
-          position: 'absolute', top: 46, right: 0, width: 340,
-          background: 'white', borderRadius: 14, boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
-          zIndex: 100, overflow: 'hidden', border: '1px solid #e2e8f0'
+          position: 'fixed', bottom: 60, left: 250, width: 340,
+          background: 'white', borderRadius: 14, boxShadow: '0 8px 32px rgba(0,0,0,0.25)',
+          zIndex: 9999, overflow: 'hidden', border: '1px solid #e2e8f0'
         }}>
           <div style={{ padding: '14px 16px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 14 }}>Notifications</span>

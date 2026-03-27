@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../api'
+import { apiUrl } from '../config'
 import Sidebar from '../components/Sidebar'
 import { useLayout } from '../hooks/useLayout'
 
@@ -20,7 +21,7 @@ export default function MonthlyReports() {
 
   function downloadMonthlyPDF() {
     const token = localStorage.getItem('token')
-    const url = `http://localhost:8000/exports/monthly/${year}/${month}`
+    const url = apiUrl(`/exports/monthly/${year}/${month}`)
     fetch(url, { headers: { Authorization: `Bearer ${token}` } })
       .then(res => res.blob())
       .then(blob => {
@@ -33,7 +34,7 @@ export default function MonthlyReports() {
 
   function downloadMonthlyXLSX() {
     const token = localStorage.getItem('token')
-    fetch(`http://localhost:8000/exports/monthly/${year}/${month}/xlsx`, {
+    fetch(apiUrl(`/exports/monthly/${year}/${month}/xlsx`), {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.blob())

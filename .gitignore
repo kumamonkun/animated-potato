@@ -49,3 +49,9 @@ Thumbs.db
 # Uploads (if file attachments added later)
 uploads/
 media/
+backend/uploads/
+
+# Credentials / sensitive files — NEVER commit
+User_acc
+*.credentials
+passwords.txt

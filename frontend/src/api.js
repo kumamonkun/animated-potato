@@ -1,7 +1,8 @@
 import axios from 'axios'
+import { API_BASE_URL, apiUrl } from './config'
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: API_BASE_URL || undefined,
   timeout: 15000,
 })
 
@@ -54,7 +55,7 @@ api.interceptors.response.use(
       }
 
       try {
-        const res = await axios.post('http://localhost:8000/auth/refresh', { refresh_token: refreshToken })
+        const res = await axios.post(apiUrl('/auth/refresh'), { refresh_token: refreshToken })
         const { access_token, refresh_token: newRefresh } = res.data
         localStorage.setItem('token', access_token)
         localStorage.setItem('refresh_token', newRefresh)
@@ -78,7 +79,7 @@ api.interceptors.response.use(
 function _logout() {
   const refreshToken = localStorage.getItem('refresh_token')
   if (refreshToken) {
-    axios.post('http://localhost:8000/auth/logout', { refresh_token: refreshToken }).catch(() => {})
+    axios.post(apiUrl('/auth/logout'), { refresh_token: refreshToken }).catch(() => {})
   }
   localStorage.clear()
   window.location.href = '/login'

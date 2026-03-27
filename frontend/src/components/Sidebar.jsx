@@ -151,6 +151,7 @@ export default function Sidebar() {
         {collapsed && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             <div title={user.full_name} style={{ width: 32, height: 32, background: 'linear-gradient(135deg,#3b82f6,#1d4ed8)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: 11 }}>{initials}</div>
+            <NotificationBell />
             <div onClick={logout} title="Sign out" style={{ fontSize: 18, cursor: 'pointer', opacity: 0.5 }}
               onMouseEnter={e => e.currentTarget.style.opacity = '1'}
               onMouseLeave={e => e.currentTarget.style.opacity = '0.5'}>↩</div>

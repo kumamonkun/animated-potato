@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import api from '../api'
+import { apiUrl } from '../config'
 import Sidebar from '../components/Sidebar'
 import { useLayout } from '../hooks/useLayout'
 
@@ -39,7 +40,7 @@ export default function ReportDetail() {
 
   function downloadPDF() {
     const token = localStorage.getItem('token')
-    fetch(`http://localhost:8000/exports/report/${report.id}`, {
+    fetch(apiUrl(`/exports/report/${report.id}`), {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.blob())

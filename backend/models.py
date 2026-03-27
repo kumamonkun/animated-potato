@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Float, Enum, ForeignKey, DateTime, Date, Text, Integer
+from sqlalchemy import Column, String, Float, Enum, ForeignKey, DateTime, Date, Text, Integer, Boolean
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
@@ -46,6 +46,7 @@ class WeeklyReport(Base):
     author = relationship("User", back_populates="reports", foreign_keys=[user_id])
     items = relationship("WeeklyReportItem", back_populates="report")
     approval_logs = relationship("ApprovalLog", back_populates="report")
+    attachments = relationship("Attachment", back_populates="report", cascade="all, delete-orphan")
 
 class WeeklyReportItem(Base):
     __tablename__ = "weekly_report_items"
@@ -67,3 +68,14 @@ class ApprovalLog(Base):
     actor_id = Column(String, ForeignKey("users.id"))
     created_at = Column(DateTime, server_default=func.now())
     report = relationship("WeeklyReport", back_populates="approval_logs")
+
+class Attachment(Base):
+    __tablename__ = "attachments"
+    id = Column(String, primary_key=True, default=gen_uuid)
+    weekly_report_id = Column(String, ForeignKey("weekly_reports.id"), nullable=False)
+    filename = Column(String, nullable=False)       # original filename shown to user
+    stored_name = Column(String, nullable=False)    # UUID filename on disk
+    file_type = Column(String)                      # mime type
+    file_size = Column(Integer)                     # bytes
+    uploaded_at = Column(DateTime, server_default=func.now())
+    report = relationship("WeeklyReport", back_populates="attachments")
